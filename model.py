@@ -54,3 +54,8 @@ def top_p_filter(logits, p):
 
     return torch.where(keep_mask, logits_t, float("-inf"))
 
+# Step 5 - sample_from_probs
+def sample_from_probs(probs, rng):
+    # TODO: draw a single token id from the categorical distribution probs using rng
+    return int(rng.choice(len(probs), p=probs))
+
