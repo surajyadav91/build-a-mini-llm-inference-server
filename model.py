@@ -36,3 +36,21 @@ def top_k_filter(logits, k):
     filtered = np.where(mask, -np.inf, logits)
     return filtered
 
+# Step 4 - top_p_filter
+import torch
+def top_p_filter(logits, p):
+    # TODO: keep smallest set of tokens whose cumulative prob >= p, mask the rest to -inf.
+    probs = torch.as_tensor(stable_softmax(logits))
+    logits_t = torch.as_tensor(logits)
+
+    sorted_probs, sorted_indices = torch.sort(probs, dim=-1, descending=True)
+    cum_probs = torch.cumsum(sorted_probs, dim=-1)
+    sorted_keep = cum_probs < p
+    sorted_keep[..., 1:] = sorted_keep[..., :-1].clone()
+    sorted_keep[..., 0] = True
+
+    keep_mask = torch.zeros_like(sorted_keep)
+    keep_mask.scatter_(dim=-1, index=sorted_indices, src=sorted_keep)
+
+    return torch.where(keep_mask, logits_t, float("-inf"))
+
