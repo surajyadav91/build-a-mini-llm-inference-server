@@ -81,3 +81,20 @@ def build_vocab(corpus, special_tokens):
 
     return {"token_to_id": token_to_id, "id_to_token": id_to_token}
 
+# Step 8 - encode_prompt
+def encode_prompt(text, vocab, add_bos=True):
+    # TODO: encode text into token ids using vocab, optionally prepending <bos>.
+
+    ep = []
+    token_to_id = vocab['token_to_id']
+    bos = token_to_id['<bos>']
+    unk = token_to_id['<unk>']
+ 
+    if add_bos:
+        ep.append(bos)
+
+    for char in text:
+        ep.append(token_to_id.get(char, unk))
+        
+    return ep
+
