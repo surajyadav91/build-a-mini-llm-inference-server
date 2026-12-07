@@ -67,11 +67,8 @@ def greedy_select(logits):
 # Step 7 - build_vocab
 def build_vocab(corpus, special_tokens):
     # TODO: build a character-level vocab; specials get the lowest ids, then sorted unique chars.
-    token_to_id = {}
-    id_to_token = []
 
-    for sp in special_tokens:
-        id_to_token.append(sp)
+    id_to_token = list(special_tokens)
     
     unique_chars = set()
     for s in corpus:
@@ -80,8 +77,7 @@ def build_vocab(corpus, special_tokens):
     for char in sorted(unique_chars):
         id_to_token.append(char)
 
-    for i, t in enumerate(id_to_token):
-        token_to_id[t] = i
+    token_to_id = {token: i for i, token in enumerate(id_to_token)}
 
     return {"token_to_id": token_to_id, "id_to_token": id_to_token}
 
