@@ -98,3 +98,18 @@ def encode_prompt(text, vocab, add_bos=True):
         
     return ep
 
+# Step 9 - decode_tokens
+def decode_tokens(token_ids, vocab, skip_special=True):
+    # TODO: convert token ids back into a string using vocab['id_to_token'], optionally skipping specials.
+    id_to_token = vocab['id_to_token']
+
+    d_str = []
+
+    for i in token_ids:
+        curr = id_to_token[i]
+        if skip_special and curr.startswith('<') and curr.endswith('>'):
+            continue
+        d_str.append(curr)
+    
+    return "".join(d_str)
+
